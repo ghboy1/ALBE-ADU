@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALBe Enterprise - Pre-Order Anything</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #8b5cf6;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.15;
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+            top: -250px;
+            left: -250px;
+        }
+
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            opacity: 0.15;
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite reverse;
+            bottom: -200px;
+            right: -200px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(100px, -50px) rotate(120deg); }
+            66% { transform: translate(-50px, 100px) rotate(240deg); }
+        }
+
+        /* Header */
+        header {
+            backdrop-filter: blur(20px);
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        nav a:hover::before {
+            left: 0;
+        }
+
+        nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-badge {
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-badge:hover {
+            transform: scale(1.05);
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        input[type="text"], input[type="tel"], input[type="number"], textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--gray);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .product-card.sold-out {
+            opacity: 0.6;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '🛍️';
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+
+        .product-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .sold-out-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--warning);
+            color: var(--darker);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        /* Buttons */
+        button, .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            margin: 0.5rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        /* Cart */
+        .cart-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .cart-total {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 2rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Form */
+        form {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Section */
+        .section {
+            display: none;
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 2rem 0;
+            background: linear-gradient(135deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            backdrop-filter: blur(20px);
+        }
+
+        footer nav ul {
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        /* Payment Options */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .payment-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .payment-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .payment-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Admin Panel */
+        .admin-grid {
+            display: grid;
+            gap: 1rem;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .admin-product {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+            animation: slideInRight 0.3s ease, slideOutRight 0.3s ease 2.7s;
+            z-index: 2000;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOutRight {
+            to { transform: translateX(400px); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Glassmorphism effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🛍️</div>
+                <span>ALBe Enterprise</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" data-section="home">Home</a></li>
+                    <li><a href="#" data-section="products">Products</a></li>
+                    <li><a href="#" data-section="cart">Cart (<span id="cart-count">0</span>)</a></li>
+                    <li><a href="#" data-section="request">Request</a></li>
+                    <li><a href="#" data-section="payment">Payment</a></li>
+                    <li id="admin-link" style="display:none;"><a href="#" data-section="admin">Admin</a></li>
+                    <li id="logout-link" style="display:none;"><a href="#" onclick="logoutAdmin()">Logout</a></li>
+                    <li><a href="https://wa.me/233551062643" target="_blank">💬 Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Pre-Order Anything You Want.</h1>
+                <div class="hero-subtitle">
+                    <span class="hero-badge">⚡ Fast Shipping</span>
+                    <span class="hero-badge">💰 Affordable</span>
+                    <span class="hero-badge">✨ Trusted Service</span>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="search-home" placeholder="🔍 Search for any product...">
+                </div>
+            </div>
+            <h2>✨ Popular Products</h2>
+            <div id="popular" class="product-grid"></div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="section">
+            <h2>🛍️ All Products</h2>
+            <div class="search-container" style="padding: 0 2rem;">
+                <input type="text" id="search-products" placeholder="🔍 Search products...">
+            </div>
+            <div id="products-grid" class="product-grid"></div>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cart" class="section">
+            <h2>🛒 Your Pre-Order Cart</h2>
+            <div style="max-width: 800px; margin: 0 auto; padding: 0 2rem;">
+                <div id="cart-items"></div>
+                <p id="cart-total" class="cart-total">Total: ₵0</p>
+                <div style="text-align: center;">
+                    <button onclick="checkoutCart()">💬 Checkout on WhatsApp</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Detail Section -->
+        <section id="detail" class="section">
+            <div id="detail-content" style="max-width: 900px; margin: 0 auto; padding: 2rem;"></div>
+        </section>
+
+        <!-- Request Section -->
+        <section id="request" class="section">
+            <h2>📝 Request a Product</h2>
+            <form id="request-form" class="glass">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <textarea name="description" placeholder="Item Description" required rows="4"></textarea>
+                <input type="tel" name="whatsapp" placeholder="Your WhatsApp Number" required>
+                <input type="file" name="photo" accept="image/*">
+                <button type="submit">✨ Submit Request</button>
+            </form>
+        </section>
+
+        <!-- Payment Section -->
+        <section id="payment" class="section">
+            <h2>💳 Payment Options</h2>
+            <div class="payment-grid">
+                <div class="payment-card" onclick="openPayment('mtn')">
+                    <div class="payment-icon">📱</div>
+                    <h3>MTN Mobile Money</h3>
+                    <p>Fast & Secure</p>
+                </div>
+                <div class="payment-card" onclick="openPayment('vodafone')">
+                    <div class="payment-icon">📱</div>
+                    <h3>Vodafone Cash</h3>
+                    <p>Instant Payment</p>
+                </div>
+                <div class="payment-card" onclick="openPayment('airteltigo')">
+                    <div class="payment-icon">📱</div>
+                    <h3>AirtelTigo Money</h3>
+                    <p>Quick Transfer</p>
+                </div>
+                <div class="payment-card" onclick="window.open('https://stripe.com', '_blank')">
+                    <div class="payment-icon">💳</div>
+                    <h3>Card Payment</h3>
+                    <p>Stripe Secure</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; color: var(--gray);">
+                📦 All items are pre-order. Delivery: 7–14 days.
+            </p>
+        </section>
+
+        <!-- Admin Section -->
+        <section id="admin" class="section">
+            <h2>⚙️ Admin Panel</h2>
+            <form id="add-product-form" class="glass">
+                <h3 style="color: var(--light); text-align: center; margin-bottom: 1rem;">Add New Product</h3>
+                <input type="text" name="name" placeholder="Product Name" required>
+                <input type="number" name="price" placeholder="Price (e.g., 999)" required>
+                <textarea name="desc" placeholder="Description" required rows="3"></textarea>
+                <button type="submit">✨ Add Product</button>
+            </form>
+            <h3 style="text-align: center; color: var(--light); margin: 2rem 0;">Products Management</h3>
+            <div id="admin-products" class="admin-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li><a href="#" data-section="home">Home</a></li>
+                <li><a href="#" data-section="products">Products</a></li>
+                <li><a href="#" data-section="cart">Cart</a></li>
+                <li><a href="#" data-section="request">Request</a></li>
+                <li><a href="https://wa.me/233551062643" target="_blank">Contact</a></li>
+            </ul>
+        </nav>
+        <p style="margin-top: 1rem; color: var(--gray);">
+            💬 WhatsApp: +233 551 062 643 | ✨ ALBe Enterprise 
+        </p>
+    </footer>
+
+    <script>
+        const initialProducts = [
+            { id: 1, name: 'iPhone 15 Pro', price: 999, desc: 'Latest smartphone with advanced features and stunning display.', soldOut: false },
+            { id: 2, name: 'MacBook Air', price: 1299, desc: 'Lightweight laptop perfect for productivity and creativity.', soldOut: false },
+            { id: 3, name: 'AirPods Pro', price: 249, desc: 'Wireless earbuds with active noise cancellation.', soldOut: false },
+            { id: 4, name: 'iWatch Series 9', price: 399, desc: 'Advanced smartwatch for health and fitness tracking.', soldOut: false },
+            { id: 5, name: 'Custom T-Shirt', price: 20, desc: 'Personalized pre-order t-shirt with your design.', soldOut: false }
+        ];
+
+        const whatsappNumber = '233551062643';
+        let products = [];
+        let cart = [];
+        let isAdmin = false;
+
+        // Initialize data from storage
+        async function initData() {
+            try {
+                const storedProducts = await window.storage.get('products');
+                products = storedProducts ? JSON.parse(storedProducts.value) : initialProducts;
+                
+                const storedCart = await window.storage.get('cart');
+                cart = storedCart ? JSON.parse(storedCart.value) : [];
+                
+                const adminStatus = await window.storage.get('isAdmin');
+                isAdmin = adminStatus ? adminStatus.value === 'true' : false;
+                
+                if (isAdmin) {
+                    document.getElementById('admin-link').style.display = 'block';
+                    document.getElementById('logout-link').style.display = 'block';
+                }
+                
+                renderProducts(document.getElementById('popular'), '', true);
+                renderProducts(document.getElementById('products-grid'), '');
+                renderCart();
+            } catch (error) {
+                console.error('Storage error:', error);
+                products = initialProducts;
+                renderProducts(document.getElementById('popular'), '', true);
+                renderProducts(document.getElementById('products-grid'), '');
+            }
+        }
+
+        async function saveData() {
+            try {
+                await window.storage.set('products', JSON.stringify(products));
+                await window.storage.set('cart', JSON.stringify(cart));
+            } catch (error) {
+                console.error('Save error:', error);
+            }
+        }
+
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = message;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        function openWhatsApp(message) {
+            const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function formatPrice(price) {
+            return `₵${price}`;
+        }
+
+        function renderProducts(container, filter = '', isPopular = false) {
+            let allProducts = isPopular ? products.slice(0, 4) : products;
+            const filtered = allProducts.filter(p => !p.soldOut || isPopular).filter(product => 
+                product.name.toLowerCase().includes(filter.toLowerCase())
+            );
+            container.innerHTML = '';
+
+            if (filtered.length === 0 && !isPopular) {
+                const msgDiv = document.createElement('div');
+                msgDiv.style.textAlign = 'center';
+                msgDiv.style.padding = '3rem';
+                msgDiv.innerHTML = `
+                    <h3 style="color: var(--gray); margin-bottom: 1rem;">🔍 No products found</h3>
+                    <p style="color: var(--gray); margin-bottom: 1rem;">Not finding what you want? Request it below.</p>
+                    <button onclick="showSection('request')">📝 Request a Product</button>
+                `;
+                container.appendChild(msgDiv);
+            } else {
+                filtered.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = `product-card ${product.soldOut ? 'sold-out' : ''}`;
+                    card.innerHTML = `
+                        <div class="product-image"></div>
+                        ${product.soldOut ? '<div class="sold-out-badge">SOLD OUT</div>' : ''}
+                        <h3>${product.name}</h3>
+                        <p class="product-price">${formatPrice(product.price)}</p>
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: 1rem;">${product.desc}</p>
+                        ${!product.soldOut ? `
+                            <div class="btn-group">
+                                <button onclick="buyOnWhatsApp('${product.name}')" class="btn-secondary">💬 WhatsApp</button>
+                                <button onclick="addToCart(${product.id})">🛒 Add to Cart</button>
+                            </div>
+                            <button onclick="viewDetail(${product.id})" class="btn-outline" style="width: 100%; margin-top: 0.5rem;">👁️ View Details</button>
+                        ` : ''}
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        function buyOnWhatsApp(productName) {
+            const message = `Hello! I want to pre-order: ${productName}`;
+            openWhatsApp(message);
+        }
+
+        async function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (product && !product.soldOut) {
+                const existing = cart.find(item => item.id === id);
+                if (existing) existing.quantity += 1;
+                else cart.push({ ...product, quantity: 1 });
+                await saveData();
+                renderCart();
+                showNotification('✨ Added to cart!');
+            }
+        }
+
+        function viewDetail(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                const content = document.getElementById('detail-content');
+                content.innerHTML = `
+                    <div class="glass" style="padding: 2rem; border-radius: 20px;">
+                        <div class="product-image" style="height: 400px; margin-bottom: 2rem;"></div>
+                        <h1 style="color: #fff; margin-bottom: 1rem;">${product.name}</h1>
+                        <p class="product-price" style="font-size: 2.5rem; margin-bottom: 1rem;">${formatPrice(product.price)}</p>
+                        <p style="color: var(--gray); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">${product.desc}</p>
+                        ${product.soldOut ? '<div class="sold-out-badge" style="position: static; display: inline-block;">SOLD OUT</div>' : `
+                            <div class="btn-group">
+                                <button onclick="buyOnWhatsApp('${product.name}')" class="btn-secondary">💬 Buy on WhatsApp</button>
+                                <button onclick="addToCart(${product.id})">🛒 Add to Cart</button>
+                            </div>
+                        `}
+                        <p style="color: var(--gray); margin-top: 2rem;">📦 Pre-order processing: 7–14 days</p>
+                        <button onclick="showSection('products')" class="btn-outline" style="margin-top: 1rem;">← Back to Products</button>
+                    </div>
+                `;
+                showSection('detail');
+            }
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const countEl = document.getElementById('cart-count');
+            container.innerHTML = '';
+            let total = 0;
+            let itemCount = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                itemCount += item.quantity;
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <div style="flex: 1;">
+                        <h4 style="color: #fff; margin-bottom: 0.5rem;">${item.name}</h4>
+                        <p style="color: var(--gray);">Quantity: ${item.quantity} × ${formatPrice(item.price)} = ${formatPrice(itemTotal)}</p>
+                    </div>
+                    <div class="btn-group">
+                        <button onclick="updateCart(${item.id}, -1)" style="padding: 0.6rem 1rem;">−</button>
+                        <button onclick="updateCart(${item.id}, 1)" style="padding: 0.6rem 1rem;">+</button>
+                        <button onclick="removeFromCart(${item.id})" class="btn-outline">🗑️ Remove</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+
+            totalEl.textContent = `Total: ${formatPrice(total)}`;
+            countEl.textContent = itemCount;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem;">
+                        <p style="font-size: 3rem; margin-bottom: 1rem;">🛒</p>
+                        <h3 style="color: var(--gray);">Your cart is empty</h3>
+                        <button onclick="showSection('products')" style="margin-top: 1rem;">🛍️ Start Shopping</button>
+                    </div>
+                `;
+            }
+        }
+
+        async function updateCart(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) removeFromCart(id);
+                else {
+                    await saveData();
+                    renderCart();
+                }
+            }
+        }
+
+        async function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            await saveData();
+            renderCart();
+            showNotification('Removed from cart');
+        }
+
+        function checkoutCart() {
+            if (cart.length === 0) {
+                showNotification('❌ Cart is empty!');
+                return;
+            }
+            const items = cart.map(item => `${item.name} x${item.quantity}`).join(', ');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const message = `🛍️ Pre-order checkout:\n\n${items}\n\nTotal: ${formatPrice(total)}\n\nPlease confirm and provide payment details.`;
+            openWhatsApp(message);
+        }
+
+        function openPayment(provider) {
+            const messages = {
+                mtn: '📱 Redirecting to MTN MoMo...',
+                vodafone: '📱 Redirecting to Vodafone Cash...',
+                airteltigo: '📱 Redirecting to AirtelTigo Money...'
+            };
+            showNotification(messages[provider] || 'Payment gateway loading...');
+        }
+
+        async function loginAdmin() {
+            const password = prompt('🔐 Admin Password:');
+            if (password === 'admin123') {
+                isAdmin = true;
+                await window.storage.set('isAdmin', 'true');
+                document.getElementById('admin-link').style.display = 'block';
+                document.getElementById('logout-link').style.display = 'block';
+                showSection('admin');
+                renderAdminProducts();
+                showNotification('✅ Admin access granted');
+            } else {
+                showNotification('❌ Incorrect password');
+            }
+        }
+
+        async function logoutAdmin() {
+            isAdmin = false;
+            await window.storage.delete('isAdmin');
+            document.getElementById('admin-link').style.display = 'none';
+            document.getElementById('logout-link').style.display = 'none';
+            showSection('home');
+            showNotification('👋 Logged out');
+        }
+
+        function renderAdminProducts() {
+            const container = document.getElementById('admin-products');
+            container.innerHTML = '';
+            products.forEach(product => {
+                const div = document.createElement('div');
+                div.className = 'admin-product';
+                div.innerHTML = `
+                    <div>
+                        <h4 style="color: #fff; margin-bottom: 0.25rem;">${product.name}</h4>
+                        <p style="color: var(--gray);">${formatPrice(product.price)} ${product.soldOut ? '(Sold Out)' : ''}</p>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; color: var(--gray); cursor: pointer;">
+                            <input type="checkbox" ${product.soldOut ? 'checked' : ''} onchange="toggleSoldOut(${product.id})" style="width: 20px; height: 20px; cursor: pointer;">
+                            Sold Out
+                        </label>
+                        <button onclick="deleteProduct(${product.id})" class="btn-outline" style="padding: 0.5rem 1rem;">🗑️ Delete</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        async function toggleSoldOut(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                product.soldOut = !product.soldOut;
+                await saveData();
+                renderProducts(document.getElementById('products-grid'), '');
+                renderAdminProducts();
+                showNotification(product.soldOut ? '🔒 Marked as sold out' : '✅ Back in stock');
+            }
+        }
+
+        async function deleteProduct(id) {
+            if (confirm('🗑️ Delete this product?')) {
+                products = products.filter(p => p.id !== id);
+                await saveData();
+                renderProducts(document.getElementById('products-grid'), '');
+                renderAdminProducts();
+                showNotification('🗑️ Product deleted');
+            }
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            initData();
+
+            // Navigation
+            document.querySelectorAll('a[data-section]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showSection(link.dataset.section);
+                });
+            });
+
+            // Search
+            document.getElementById('search-home').addEventListener('input', (e) => {
+                renderProducts(document.getElementById('popular'), e.target.value, true);
+            });
+
+            document.getElementById('search-products').addEventListener('input', (e) => {
+                renderProducts(document.getElementById('products-grid'), e.target.value);
+            });
+
+            // Request form
+            document.getElementById('request-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                let message = `📝 New Product Request\n\nFrom: ${formData.get('name')}\nProduct: ${formData.get('description')}\nWhatsApp: ${formData.get('whatsapp')}`;
+                if (formData.get('photo').name) message += '\n\n(Photo to be sent separately via WhatsApp)';
+                openWhatsApp(message);
+                e.target.reset();
+                showSection('home');
+                showNotification('✅ Request submitted!');
+            });
+
+            // Add product form
+            document.getElementById('add-product-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const newId = Math.max(...products.map(p => p.id), 0) + 1;
+                products.push({
+                    id: newId,
+                    name: formData.get('name'),
+                    price: parseFloat(formData.get('price')),
+                    desc: formData.get('desc'),
+                    soldOut: false
+                });
+                await saveData();
+                e.target.reset();
+                renderProducts(document.getElementById('products-grid'), '');
+                renderAdminProducts();
+                showNotification('✨ Product added successfully!');
+            });
+
+            // Admin access (hidden - triple click logo)
+            let clickCount = 0;
+            document.querySelector('.logo').addEventListener('click', () => {
+                clickCount++;
+                if (clickCount === 3) {
+                    loginAdmin();
+                    clickCount = 0;
+                }
+                setTimeout(() => clickCount = 0, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
